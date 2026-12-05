@@ -1,0 +1,8 @@
+{
+  "name": "入口",
+  "short_name": "入口",
+  "display": "standalone",
+  "start_url": "./",
+  "background_color": "#f2f2f7",
+  "theme_color": "#f2f2f7"
+}
