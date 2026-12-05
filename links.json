@@ -1,0 +1,50 @@
+[
+  {
+    "name": "文件翻譯",
+    "icon": "📄",
+    "url": "https://lee09930239-dotcom.github.io/doc-translator/",
+    "tab": "company"
+  },
+  {
+    "name": "経費精算",
+    "icon": "🧾",
+    "url": "https://lee09930239-dotcom.github.io/expense-report/",
+    "tab": "company"
+  },
+  {
+    "name": "議事録dev",
+    "icon": "🎙️",
+    "url": "https://lee09930239-dotcom.github.io/kaigi-mobile/",
+    "tab": "company"
+  },
+  {
+    "name": "報價填入",
+    "icon": "💴",
+    "url": "https://lee09930239-dotcom.github.io/quotation/",
+    "tab": "company"
+  },
+  {
+    "name": "問卷工具",
+    "icon": "📋",
+    "url": "https://lee09930239-dotcom.github.io/survey-hub/",
+    "tab": "company"
+  },
+  {
+    "name": "BPM",
+    "icon": "🌊",
+    "url": "#",
+    "tab": "company"
+  },
+  {
+    "name": "法說電台",
+    "icon": "📻",
+    "url": "https://lee09930239-dotcom.github.io/ai-ir-radio/",
+    "tab": "company"
+  },
+  {
+    "name": "財務管理系統",
+    "icon": "📊",
+    "url": "https://lee09930239-dotcom.github.io/finance-platform/",
+    "tab": "private"
+  }
+]
