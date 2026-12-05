@@ -32,7 +32,7 @@
   {
     "name": "BPM",
     "icon": "🌊",
-    "url": "#",
+    "url": "https://bpm.rayzher.com.tw:8086/NaNaWeb/",
     "tab": "company"
   },
   {
@@ -44,7 +44,8 @@
   {
     "name": "財務管理系統",
     "icon": "📊",
-    "url": "https://lee09930239-dotcom.github.io/finance-platform/",
-    "tab": "private"
+    "url": "",
+    "tab": "private",
+    "local": "finance"
   }
 ]

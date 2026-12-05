@@ -7,6 +7,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="入口">
   <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" href="./icon-192.png">
   <title>入口</title>
   <style>
     :root {
@@ -163,6 +165,23 @@
       max-width: 100%;
     }
 
+    .app-hint {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .edit-local {
+      grid-column: 1 / -1;
+      min-height: 44px;
+      margin-top: 8px;
+      border: none;
+      background: transparent;
+      color: var(--accent-color);
+      font-size: 15px;
+      cursor: pointer;
+    }
+
     .status-msg {
       grid-column: 1 / -1;
       text-align: center;
@@ -186,7 +205,7 @@
   <main id="linkGrid" class="grid" aria-live="polite"></main>
 
   <script>
-    const VERSION = 'v2026-12-05a';
+    const VERSION = 'v2026-12-05c';
     const STORAGE_KEY = 'portal_active_tab';
     let allLinks = [];
     let currentTab = 'company';
@@ -209,6 +228,21 @@
       } catch (e) {}
     }
 
+    // 私人網址不放 GitHub：只存在這支手機的瀏覽器（加到主畫面的入口和 Safari 是分開存的）
+    function getLocal(key) {
+      try { return localStorage.getItem('portal_local_' + key) || ''; } catch (e) { return ''; }
+    }
+    function editLocal(item) {
+      const cur = getLocal(item.local);
+      const v = window.prompt('「' + item.name + '」的網址（只存在這支手機，不會上傳）', cur);
+      if (v === null) return;
+      try {
+        if (v.trim()) localStorage.setItem('portal_local_' + item.local, v.trim());
+        else localStorage.removeItem('portal_local_' + item.local);
+      } catch (e) { alert('這個瀏覽器不能存，請關閉私密瀏覽再試'); }
+      renderGrid();
+    }
+
     function renderGrid() {
       const grid = document.getElementById('linkGrid');
       const tabButtons = document.querySelectorAll('.tab-btn');
@@ -219,6 +253,17 @@
 
       const filtered = allLinks.filter((item) => item.tab === currentTab);
 
+      if (filtered.some((x) => x.local)) {
+        setTimeout(() => {
+          const edit = document.createElement('button');
+          edit.type = 'button';
+          edit.className = 'edit-local';
+          edit.textContent = '✏️ 修改只存本機的網址';
+          edit.addEventListener('click', () => filtered.filter((x) => x.local).forEach(editLocal));
+          grid.appendChild(edit);
+        });
+      }
+
       if (filtered.length === 0) {
         grid.innerHTML = '<div class="status-msg">目前沒有項目</div>';
         return;
@@ -228,8 +273,12 @@
       filtered.forEach((item) => {
         const link = document.createElement('a');
         link.className = 'app-btn';
-        link.href = item.url || '#';
+        const localUrl = item.local ? getLocal(item.local) : '';
+        link.href = item.local ? (localUrl || '#') : (item.url || '#');
         link.target = '_self';
+        if (item.local && !localUrl) {
+          link.addEventListener('click', (e) => { e.preventDefault(); editLocal(item); });
+        }
 
         const iconSpan = document.createElement('span');
         iconSpan.className = 'app-icon';
@@ -241,6 +290,12 @@
 
         link.appendChild(iconSpan);
         link.appendChild(nameSpan);
+        if (item.local) {
+          const hint = document.createElement('span');
+          hint.className = 'app-hint';
+          hint.textContent = localUrl ? '只存本機' : '點這裡設定網址';
+          link.appendChild(hint);
+        }
         grid.appendChild(link);
       });
     }
