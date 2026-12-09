@@ -30,6 +30,13 @@
     "tab": "company"
   },
   {
+    "name": "手機遙控",
+    "icon": "📱",
+    "url": "",
+    "tab": "company",
+    "local": "remote"
+  },
+  {
     "name": "BPM",
     "icon": "🌊",
     "url": "https://bpm.rayzher.com.tw:8086/NaNaWeb/",

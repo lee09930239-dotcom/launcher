@@ -129,6 +129,7 @@
     }
 
     .app-btn {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -143,6 +144,18 @@
       color: var(--text-primary);
       text-align: center;
       transition: transform 0.1s ease, background-color 0.1s ease;
+    }
+
+    .edit-one {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      min-width: 44px;
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      cursor: pointer;
     }
 
     .app-btn:active {
@@ -205,7 +218,7 @@
   <main id="linkGrid" class="grid" aria-live="polite"></main>
 
   <script>
-    const VERSION = 'v2026-12-05c';
+    const VERSION = 'v2026-12-05e';
     const STORAGE_KEY = 'portal_active_tab';
     let allLinks = [];
     let currentTab = 'company';
@@ -253,16 +266,7 @@
 
       const filtered = allLinks.filter((item) => item.tab === currentTab);
 
-      if (filtered.some((x) => x.local)) {
-        setTimeout(() => {
-          const edit = document.createElement('button');
-          edit.type = 'button';
-          edit.className = 'edit-local';
-          edit.textContent = '✏️ 修改只存本機的網址';
-          edit.addEventListener('click', () => filtered.filter((x) => x.local).forEach(editLocal));
-          grid.appendChild(edit);
-        });
-      }
+
 
       if (filtered.length === 0) {
         grid.innerHTML = '<div class="status-msg">目前沒有項目</div>';
@@ -295,6 +299,15 @@
           hint.className = 'app-hint';
           hint.textContent = localUrl ? '只存本機' : '點這裡設定網址';
           link.appendChild(hint);
+          if (localUrl) {
+            const ed = document.createElement('button');
+            ed.type = 'button';
+            ed.className = 'edit-one';
+            ed.textContent = '✏️';
+            ed.setAttribute('aria-label', '修改「' + item.name + '」的網址');
+            ed.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); editLocal(item); });
+            link.appendChild(ed);
+          }
         }
         grid.appendChild(link);
       });
