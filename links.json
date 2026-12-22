@@ -1,5 +1,38 @@
 [
   {
+    "name": "KaigiNote",
+    "icon": "🎙️",
+    "url": "https://lee09930239-dotcom.github.io/kaigi-mobile/",
+    "tab": "company"
+  },
+  {
+    "name": "BPM",
+    "icon": "🌊",
+    "url": "https://bpm.rayzher.com.tw:8086/NaNaWeb/",
+    "tab": "company"
+  },
+  {
+    "name": "VPN",
+    "icon": "🔐",
+    "url": "",
+    "tab": "company",
+    "local": "vpn"
+  },
+  {
+    "name": "打卡",
+    "icon": "⏰",
+    "url": "",
+    "tab": "company",
+    "local": "punch"
+  },
+  {
+    "name": "手機遙控",
+    "icon": "📱",
+    "url": "",
+    "tab": "company",
+    "local": "remote"
+  },
+  {
     "name": "文件翻譯",
     "icon": "📄",
     "url": "https://lee09930239-dotcom.github.io/doc-translator/",
@@ -12,12 +45,6 @@
     "tab": "company"
   },
   {
-    "name": "KaigiNote",
-    "icon": "🎙️",
-    "url": "https://lee09930239-dotcom.github.io/kaigi-mobile/",
-    "tab": "company"
-  },
-  {
     "name": "報價填入",
     "icon": "💴",
     "url": "https://lee09930239-dotcom.github.io/quotation/",
@@ -27,25 +54,6 @@
     "name": "問卷工具",
     "icon": "📋",
     "url": "https://lee09930239-dotcom.github.io/survey-hub/",
-    "tab": "company"
-  },
-  {
-    "name": "手機遙控",
-    "icon": "📱",
-    "url": "",
-    "tab": "company",
-    "local": "remote"
-  },
-  {
-    "name": "BPM",
-    "icon": "🌊",
-    "url": "https://bpm.rayzher.com.tw:8086/NaNaWeb/",
-    "tab": "company"
-  },
-  {
-    "name": "法說電台",
-    "icon": "📻",
-    "url": "https://lee09930239-dotcom.github.io/ai-ir-radio/",
     "tab": "company"
   },
   {
