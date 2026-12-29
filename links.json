@@ -31,5 +31,12 @@
     "url": "",
     "tab": "private",
     "local": "finance"
+  },
+  {
+    "name": "日文字幕",
+    "icon": "https://lee09930239-dotcom.github.io/jp-sub/apple-touch-icon.png",
+    "iconFallback": "▶️",
+    "url": "https://lee09930239-dotcom.github.io/jp-sub/make.html",
+    "tab": "private"
   }
 ]
