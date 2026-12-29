@@ -169,6 +169,13 @@
       margin-bottom: 8px;
     }
 
+    .app-img {
+      display: block;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+    }
+
     .app-name {
       font-size: 15px;
       font-weight: 600;
@@ -218,7 +225,7 @@
   <main id="linkGrid" class="grid" aria-live="polite"></main>
 
   <script>
-    const VERSION = 'v2026-12-22b';
+    const VERSION = 'v2026-12-29a';
     const STORAGE_KEY = 'portal_active_tab';
     let allLinks = [];
     let currentTab = 'company';
@@ -286,7 +293,17 @@
 
         const iconSpan = document.createElement('span');
         iconSpan.className = 'app-icon';
-        iconSpan.textContent = item.icon || '🔗';
+        // icon 可以是表情符號，也可以是 https 開頭的圖片網址（讀不到就用 iconFallback）
+        if (/^https:\/\//.test(item.icon || '')) {
+          const img = document.createElement('img');
+          img.className = 'app-img';
+          img.alt = '';
+          img.addEventListener('error', () => { iconSpan.textContent = item.iconFallback || '🔗'; });
+          img.src = item.icon;
+          iconSpan.appendChild(img);
+        } else {
+          iconSpan.textContent = item.icon || '🔗';
+        }
 
         const nameSpan = document.createElement('span');
         nameSpan.className = 'app-name';
